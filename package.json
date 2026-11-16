@@ -1,0 +1,17 @@
+{
+  "name": "zamm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zamm - swipe-based flatshare (WG) matching for Austria",
+  "scripts": {
+    "postinstall": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c red,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "reset-db": "node -e \"require('fs').rmSync('server/data/db.json',{force:true})\"",
+    "test": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
